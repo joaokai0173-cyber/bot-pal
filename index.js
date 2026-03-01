@@ -24,7 +24,6 @@ app.listen(PORT, () => {
 /* =========================
    CONFIGURAÇÕES
 ========================= */
-
 const COMMANDS_CHANNEL_ID = '1474459912536064020';
 const FREE_AGENCY_CHANNEL_ID = '1474460168929677545';
 const TRANSACTIONS_CHANNEL_ID = '1474460210822385684';
@@ -62,7 +61,6 @@ const ROLES = {
 /* =========================
    CLIENT
 ========================= */
-
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -81,7 +79,6 @@ client.once('ready', () => {
 /* =========================
    REACTION ROLES
 ========================= */
-
 client.on('messageReactionAdd', async (reaction, user) => {
   if (user.bot) return;
   if (reaction.partial) await reaction.fetch();
@@ -111,7 +108,6 @@ client.on('messageReactionRemove', async (reaction, user) => {
 /* =========================
    INTERAÇÕES
 ========================= */
-
 client.on('interactionCreate', async interaction => {
 
   if (interaction.isChatInputCommand()) {
@@ -277,5 +273,4 @@ ${target}, você aceita jogar pelo **${teamName}**?`
 /* =========================
    LOGIN
 ========================= */
-
 client.login(process.env.TOKEN);
